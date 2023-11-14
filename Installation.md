@@ -42,7 +42,10 @@ public class ConcreteRegistrationAuthDTO implements TokenRegistrationDTO {
 Then you can create /login and /auth mappings
 ```java
 @PostMapping(value = "/auth/lgoin", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<String> authorize(@RequestBody ConcreteTokenAuthDTO payload, HttpServletResponse response) {
+    public ResponseEntity<String> authorize(
+@RequestBody ConcreteTokenAuthDTO payload, 
+HttpServletResponse response
+) {
         tokenPackWrapper = concreteTokenService.authUser(payload);
         tokenCookieMapper.mapToCookie(response, tokenPackWrapper.getAccess(), tokenPackWrapper.getRefresh());
         ResponseEntity.ok().build();
