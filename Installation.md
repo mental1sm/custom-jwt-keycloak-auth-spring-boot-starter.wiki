@@ -4,7 +4,7 @@ Here the first steps to include starter after installation.
 Firstly, add new properties in your .properties or .yaml file
 ```
 spring:
-  custom-adapter:
+  custom-auth:
     keycloak:
       client-id: <your client>
       client-secret: <your secret>
