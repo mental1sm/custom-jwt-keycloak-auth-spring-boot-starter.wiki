@@ -1,0 +1,44 @@
+Welcome to the custom-jwt-keycloak-auth-spring-boot-starter wiki!
+Here the first steps to include starter after installation.
+
+Firstly, add new properties in your .properties or .yaml file
+```
+spring:
+  custom-adapter:
+    keycloak:
+      client-id: <your client>
+      client-secret: <your secret>
+      token-url: https://<your url>/realms/website/protocol/openid-connect/token
+      introspect-url: https://<your url>/realms/website/protocol/openid-connect/token/introspect
+      admin-username: <your admin username>
+      admin-password: <your password>
+      admin-token-url: https://<your url>/realms/master/protocol/openid-connect/token
+      admin-users-url: https://<your url>/admin/realms/<your realm>/users
+    cookie:
+      http-only: true
+      trusted-domain: <your domain>
+      path: <your path>
+      secured: true
+```
+
+Secondly, create the classes that implements interfaces TokenAuthDTO and TokenRegistrationDTO:
+```java
+@Data
+public class ConcreteTokenAuthDTO implements TokenAuthDTO {
+    private String username;
+    private String password;
+}
+```
+
+```java
+@Data
+public class ConcreteRegistrationAuthDTO implements TokenRegistrationDTO {
+    private String username;
+    private String email;
+    private String password;
+}
+```
+
+Then you can create /login and /auth mappings
+```java
+```
