@@ -5,7 +5,7 @@ Firstly, add new properties in your .properties or .yaml file
 ```
 spring:
   custom-auth:
-    keycloak:
+    server:
       client-id: <your client>
       client-secret: <your secret>
       token-url: https://<your url>/realms/website/protocol/openid-connect/token
