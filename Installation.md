@@ -41,13 +41,18 @@ public class ConcreteRegistrationAuthDTO implements TokenRegistrationDTO {
 
 Then you can create /login and /auth mappings
 ```java
-@PostMapping(value = "/auth/lgoin", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<String> authorize(
-@RequestBody ConcreteTokenAuthDTO payload, 
-HttpServletResponse response
-) {
+@PostMapping(value = "/auth/login", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> authorize(@RequestBody ConcreteTokenAuthDTO payload, HttpServletResponse response) {
         tokenPackWrapper = concreteTokenService.authUser(payload);
         tokenCookieMapper.mapToCookie(response, tokenPackWrapper.getAccess(), tokenPackWrapper.getRefresh());
         ResponseEntity.ok().build();
+    }
+
+@PostMapping(value = "/auth/register", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> register(@RequestBody ConcreteTokenRegisterDTO payload) {
+        if (concreteTokenService.registerNewUser(payload)) {
+            return ResponseEntity.ok().build();
+        }
+        return ResponseEntity.badRequest().build();
     }
 ```
