@@ -50,7 +50,7 @@ private final TokenCookieMapper tokenCookieMapper;
     public ResponseEntity<String> authorize(@RequestBody ConcreteTokenAuthDTO payload, HttpServletResponse response) {
         TokenPackWrapper tokenPackWrapper = concreteTokenService.authUser(payload);
         tokenCookieMapper.mapToCookie(response, tokenPackWrapper.getAccess(), tokenPackWrapper.getRefresh());
-        ResponseEntity.ok().build();
+        return ResponseEntity.ok().build();
     }
 
 @PostMapping(value = "/auth/register", produces = MediaType.APPLICATION_JSON_VALUE)
