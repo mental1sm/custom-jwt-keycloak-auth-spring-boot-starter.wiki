@@ -1,7 +1,7 @@
 Welcome to the custom-jwt-keycloak-auth-spring-boot-starter wiki!
 Here the first steps to include starter after installation.
 
-Firstly, add new properties in your .properties or .yaml file
+### Firstly, add new properties in your .properties or .yaml file
 ```
 spring:
   custom-auth:
@@ -21,7 +21,7 @@ spring:
       secured: true
 ```
 
-Secondly, create the classes that implements interfaces TokenAuthDTO and TokenRegistrationDTO:
+### Secondly, create the classes that implements interfaces TokenAuthDTO and TokenRegistrationDTO:
 ```java
 @Data
 public class ConcreteTokenAuthDTO implements TokenAuthDTO {
@@ -39,7 +39,7 @@ public class ConcreteRegistrationAuthDTO implements TokenRegistrationDTO {
 }
 ```
 
-Then you can create /login and /auth mappings
+### Then you can create /login and /auth mappings
 ```java
 @Autowired
 private final ConcreteTokenService concreteTokenService;
