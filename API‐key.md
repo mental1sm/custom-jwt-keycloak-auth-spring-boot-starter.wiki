@@ -31,5 +31,5 @@ spring:
         return http.build();
     }
 
-API-key grants authority "ADMIN", so, you need to protect enddpoint with @Secured or @PreAuthorize or with filter chain with authority of admin.
 ```
+API-key grants authority "ADMIN", so, you need to protect enddpoint with @Secured or @PreAuthorize or with filter chain with authority of admin.
