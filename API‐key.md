@@ -7,8 +7,8 @@ To add authentication with API-key, follow next steps:
 spring:
   custom-auth:
     api-key:
-      header-name: X-API-KEY
       enabled: true
+      header-name: X-API-KEY
       secret: "<your secret>"
 ```
 ### Add filter to the filter chain
@@ -30,4 +30,6 @@ spring:
 
         return http.build();
     }
+
+API-key grants authority "ADMIN", so, you need to protect enddpoint with @Secured or @PreAuthorize or with filter chain with authority of admin.
 ```
